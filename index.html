@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06070b">
+  <title>Raymond Micheal — Creative Developer &amp; 3D Artist</title>
+  <meta name="description" content="Explore Raymond Micheal’s interactive 3D portfolio. Visit the Jack Packz client project and explore interactive sites for eight industries.">
+  <link rel="icon" href="rm.svg">
+  <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="form.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
+  <script defer src="forms.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="three.min.js"></script>
+  <script defer src="room.js"></script>
+  <script defer src="globe.js"></script>
+  <script defer src="demos.js"></script>
+  <script defer src="headphones.js"></script>
+  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="showroom.css">
+  <script defer src="objects.js"></script>
+  <script defer src="showroom.js"></script>
+  <link rel="stylesheet" href="builder.css">
+  <script defer src="builder.js"></script>
+  <script defer src="inquiries.js"></script>
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 8 6q1 1 2 0l8-6"/></symbol>
+  <symbol id="orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.7"/><path d="M19 9c2.4.7 3.5 1.6 3.5 3 0 2.25-4.7 4-10.5 4S1.5 14.25 1.5 12c0-1.4 1.1-2.3 3.5-3" transform="rotate(-22 12 12)"/></symbol>
+  <symbol id="grid" viewBox="0 0 20 20" fill="currentColor" stroke="none"><rect x="1" y="1" width="7.6" height="7.6" rx="1.6"/><rect x="11.4" y="1" width="7.6" height="7.6" rx="1.6"/><rect x="1" y="11.4" width="7.6" height="7.6" rx="1.6"/><rect x="11.4" y="11.4" width="7.6" height="7.6" rx="1.6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+</svg>
+<a class="skip" href="#work">Skip to work</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="Raymond Micheal, home"><img src="rm.svg" width="65" height="36" alt="RM"></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#gallery">Room</a>
+      <a href="#work">Work</a>
+      <a href="#industries">Industries</a>
+      <a href="#builder">Builder</a>
+      <a href="#product">Product</a>
+      <a href="#demos">Demos</a>
+      <a href="#contact">Contact</a>
+      <button class="lite" aria-pressed="false" title="Reduce graphics and background motion">Lite mode</button>
+    </nav>
+    <div class="actions">
+      <button class="reel"><svg viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></svg>Play reel</button>
+      <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="home" class="hero" aria-label="Introduction">
+    <div class="glow"></div>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <p class="kicker">3D Web Portfolio</p>
+        <h1>Raymond<br>Micheal<span>.</span></h1>
+        <p class="role">Interactive 3D websites for brands <span>&amp;</span> products.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#work"><svg><use href="#grid"/></svg>View work</a>
+          <a class="btn" href="#gallery"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12l9-5m-9 5L3 7"/></svg>Explore room</a>
+        </div>
+      </div>
+      <div class="sculpture">
+        <img src="form.webp" alt="" fetchpriority="high">
+        <canvas id="hero-art" tabindex="0" role="img" aria-label="Interactive trefoil sculpture. Drag or use arrow keys to rotate. Press Home to reset."></canvas>
+      </div>
+      <div class="lower">
+        <a href="#motion" class="scroll"><span class="mouse"></span>Scroll to explore</a>
+        <div class="controls">
+          <span class="hint"><svg><use href="#orbit"/></svg>Drag to rotate</span>
+          <div class="swatches" role="group" aria-label="Sculpture material">
+            <button aria-label="Chrome" title="Chrome" aria-pressed="true"></button>
+            <button aria-label="Cobalt" title="Cobalt" aria-pressed="false"></button>
+            <button aria-label="Copper" title="Copper" aria-pressed="false"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="track" id="motion" aria-label="Resonance short film">
+    <div class="pinned cinema">
+      <video id="film" muted playsinline preload="none" poster="reel.webp" src="reel.mp4" aria-label="Resonance. A rotating cobalt sculpture changes to silver."></video>
+      <canvas id="scrub" width="960" height="540" aria-hidden="true"></canvas>
+      <div class="wrap caption">
+        <p class="kicker">Motion study</p>
+        <h2>Resonance<span>.</span></h2>
+        <div class="playback">
+          <button class="play" aria-label="Play film"><svg viewBox="0 0 24 24"><path d="M6 4L21 12 6 20Z"/></svg></button>
+          <div class="progress"><div></div></div>
+          <span class="time">0:00 / 0:06</span><span>Scroll to play</span>
+        </div>
+        <a class="btn plan-demo " data-demo="Resonance · Scroll-driven film" data-type="0" href="#quote">I want this</a>
+      </div>
+    </div>
+  </section>
+  <section class="track" id="gallery" aria-label="Walk-through 3D gallery">
+    <div class="pinned room">
+      <canvas id="world" tabindex="0" aria-label="Gallery. Scroll to walk through. Select a sculpture to move closer."></canvas>
+      <div class="labels" aria-label="Go to a sculpture">
+        <button aria-label="Walk to Resonance">Resonance</button>
+        <button aria-label="Walk to Helix">Helix</button>
+        <button aria-label="Walk to Continuum">Continuum</button>
+        <button aria-label="Walk through the door">Jack Packz</button>
+      </div>
+      <div class="wrap room-ui">
+        <div><p class="kicker">Virtual gallery</p><h2 id="location">Form Room</h2><p id="tips">Scroll to walk or select a sculpture</p></div>
+        <div class="room-actions"><button class="btn free">Free explore</button><a class="btn plan-demo " data-demo="Form Room · Virtual gallery" data-type="2" href="#quote">I want this</a><a href="#work" class="skip-room">Skip to work</a></div>
+      </div>
+      <div class="curtain"></div>
+    </div>
+  </section>
+  <section id="work" class="wrap section">
+    <div class="client-case">
+      <div class="client-copy">
+        <p class="kicker">Featured client work</p>
+        <h2>Jack Packz<span>.</span></h2>
+        <p class="summary">I built the website for Jack Packz, a sci-fi adventure set on Earth in 3024. The site connects an eight-act story with a playable world. Visitors can watch the opening film or step through a portal to explore four connected realms.</p>
+        <div class="client-links">
+          <a class="btn primary" href="https://www.jackpackz.com/" target="_blank" rel="noopener">Visit Jack Packz</a>
+          <a class="btn" href="https://www.jackpackz.com/play" target="_blank" rel="noopener">Explore 3024</a>
+          <a class="btn plan-demo " data-demo="Jack Packz · Interactive storytelling" data-type="0" href="#quote">I want this</a>
+        </div>
+        <a class="episode" href="https://www.jackpackz.com/act-1" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3L17 10 5 17Z" fill="currentColor" stroke="none"/></svg>Watch Act I · The Breach</a>
+      </div>
+      <a class="portal" href="https://www.jackpackz.com/" target="_blank" rel="noopener" aria-label="Visit the Jack Packz client website">
+        <img src="jackpackz-portal.jpg" loading="lazy" width="900" height="900" alt="The glowing portal into the city of Earth 3024 from Jack Packz">
+      </a>
+    </div>
+  </section>
+  <section class="wrap section" id="industries">
+    <p class="kicker">Interactive concepts</p>
+    <div class="floor-heading">
+      <h2>Explore by industry<span>.</span></h2>
+      <button class="btn elevator-open"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></svg>Take the elevator</button>
+    </div>
+    <div class="industry-grid"></div>
+    <div class="comparison">
+      <div><p class="kicker">Before &amp; after</p><h3>From a still image to a 3D view.</h3>
+        <p>Move the divider to compare a fixed product shot with a live 3D display. Turn the bottle to inspect it from another angle.</p>
+        <div class="plan-row"><button class="btn spin-bottle">Turn bottle</button><a class="btn plan-demo " data-demo="Fragrance · Interactive product comparison" data-type="1" href="#quote">I want this</a></div>
+      </div>
+      <div class="compare-panel">
+        <canvas width="760" height="600" aria-label="Static fragrance bottle"></canvas>
+        <canvas width="760" height="600" aria-label="Live 3D fragrance bottle"></canvas>
+        <span>Static</span><span>3D</span>
+        <i aria-hidden="true"></i><input type="range" min="0" max="100" value="46" aria-label="Compare static and 3D product views">
+      </div>
+    </div>
+  </section>
+  <section class="wrap section" id="builder" aria-labelledby="builder-title">
+    <p class="kicker">Product studio</p>
+    <h2 id="builder-title">Build your own demo<span>.</span></h2>
+    <div class="customizer">
+      <div class="proof">
+        <canvas id="mockup" width="900" height="960" tabindex="0" role="img" aria-label="Custom 3D product. Drag or use arrow keys to rotate. Press Home to face the front."></canvas>
+        <div class="proof-top"><span id="piece-label">01 / Bottle</span><button id="face-front" title="Reset camera"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Front</button></div>
+        <div class="proof-bottom"><button id="rotate-left" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span><svg><use href="#orbit"/></svg>Drag to rotate</span><button id="rotate-right" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      </div>
+      <div class="studio-controls">
+        <div class="picker" role="group" aria-label="Product" id="product-picker">
+          <button aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 6v2l-3 3v9q0 2 2 2h8q2 0 2-2v-9l-3-3V6"/></svg>Bottle</button>
+          <button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 3h10v2l1 2v12l-1 2H7l-1-2V7l1-2zm-1 4h12M6 18h12"/></svg>Can</button>
+          <button aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="5" rx="1.5"/><rect x="3" y="10" width="18" height="9" rx="2"/></svg>Jar</button>
+        </div>
+        <input id="brand-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <div class="brand-tools">
+          <button id="choose-logo" aria-describedby="logo-hint"><svg viewBox="0 0 24 24"><path d="M12 16V3M6 9l6-6 6 6M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><span>Upload logo</span></button>
+          <button id="clear-logo" hidden>Remove</button>
+        </div>
+        <p class="studio-help" id="logo-hint" role="status">PNG, JPG or WebP up to 5 MB. Your original logo stays on this device.</p>
+        <div class="studio-row"><span>Color</span><output id="tone">Cobalt</output></div>
+        <div id="studio-colors" role="group" aria-label="Product color">
+          <button aria-label="Cobalt" aria-pressed="true" data-color="#2856e6"></button>
+          <button aria-label="Graphite" aria-pressed="false" data-color="#252934"></button>
+          <button aria-label="Oat" aria-pressed="false" data-color="#f2e5ce"></button>
+          <button aria-label="Coral" aria-pressed="false" data-color="#eb533f"></button>
+          <button aria-label="Sage" aria-pressed="false" data-color="#80aa9b"></button>
+          <label title="Custom color"><input type="color" value="#2856e6" aria-label="Custom color"></label>
+        </div>
+        <div class="picker" role="group" aria-label="Surface finish" id="finish-picker">
+          <button aria-pressed="true">Matte</button><button aria-pressed="false">Gloss</button><button aria-pressed="false">Metallic</button>
+        </div>
+        <div class="placements">
+          <label>Logo size<input type="range" min="25" max="120" value="85" id="mark-size"></label>
+          <label>Logo height<input type="range" min="-100" max="100" value="0" id="mark-height"></label>
+        </div>
+        <div class="studio-actions">
+          <a class="btn primary plan-demo" data-type="1" data-demo="Bottle · Custom 3D product" href="#quote">I want this <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <button class="btn" id="save-proof"><svg viewBox="0 0 24 24"><path d="M12 3v12M6 10l6 6 6-6M3 17v3h18v-3"/></svg>Save PNG</button>
+        </div>
+        <p class="studio-help" id="proof-note">“I want this” adds this view and your settings to the project form. Send a design link to Raymond or share a full-resolution PNG on supported devices.</p>
+      </div>
+    </div>
+  </section>
+  <section id="product" aria-labelledby="headphone-title">
+    <div class="wrap retail">
+      <div class="model-area">
+        <canvas id="phones" tabindex="0" role="img" aria-label="3D headphones. Drag or use arrow keys to rotate. Press Home to reset."></canvas>
+        <div class="model-tools">
+          <button class="turn" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 5v6h6"/></svg></button>
+          <span class="hint"><svg><use href="#orbit"/></svg>Drag to rotate</span>
+          <button class="zoom" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg></button>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="kicker">E-commerce demo</p>
+        <h2 id="headphone-title">Sony<br>WH-1000XM5</h2>
+        <p class="category">Wireless noise-canceling headphones</p>
+        <div class="finishes" role="group" aria-label="Headphone color">
+          <button aria-label="Silver" aria-pressed="true"></button>
+          <button aria-label="Black" aria-pressed="false"></button>
+          <button aria-label="Midnight Blue" aria-pressed="false"></button>
+          <span aria-live="polite">Silver</span>
+        </div>
+        <div class="specs">
+          <details open><summary>Product details</summary><p>Over-ear fit with touch controls and Bluetooth 5.2. Listen for up to 30 hours with noise cancellation on, or 40 hours with it off.</p></details>
+          <details><summary>What’s in the box</summary><p>Headphones, carrying case, headphone cable and USB charging cable.</p></details>
+        </div>
+        <a class="btn shop" href="https://electronics.sony.com/audio/headphones/headband/p/wh1000xm5-s" target="_blank" rel="noopener">Check price on Sony</a>
+        <a class="btn plan-demo primary" data-demo="Sony WH-1000XM5 · Headphone configurator" data-type="1" href="#quote">I want this</a>
+        <p class="disclosure">Independent concept · Illustrative 3D model · No Sony affiliation</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section" id="demos">
+    <p class="kicker">Interactive concepts</p>
+    <h2>Website demos<span>.</span></h2>
+    <div class="gallery">
+      <button class="piece" aria-haspopup="dialog">
+        <span class="poster"><img src="project1.webp" width="960" height="960" alt="Ridges on a deep blue torus" loading="lazy"><svg><use href="#expand"/></svg></span>
+        <strong>Resonance</strong><span>Scroll-driven campaign</span>
+      </button>
+      <button class="piece" aria-haspopup="dialog">
+        <span class="poster"><img src="project2.webp" width="960" height="960" alt="Twisting ribbons of orange metal" loading="lazy"><svg><use href="#expand"/></svg></span>
+        <strong>Helix</strong><span>Jewelry configurator</span>
+      </button>
+      <button class="piece" aria-haspopup="dialog">
+        <span class="poster"><img src="project3.webp" width="960" height="960" alt="Interlocking arcs of polished silver" loading="lazy"><svg><use href="#expand"/></svg></span>
+        <strong>Form Room</strong><span>Virtual showroom</span>
+      </button>
+      <button class="piece" aria-haspopup="dialog">
+        <span class="poster"><canvas class="thumb" width="760" height="608" aria-hidden="true"></canvas><svg><use href="#expand"/></svg></span>
+        <strong>Orbit</strong><span>Interactive globe</span>
+      </button>
+      <button class="piece" aria-haspopup="dialog">
+        <span class="poster"><canvas class="thumb" width="760" height="608" aria-hidden="true"></canvas><svg><use href="#expand"/></svg></span>
+        <strong>Pulse</strong><span>Music visualizer</span>
+      </button>
+      <button class="piece" aria-haspopup="dialog">
+        <span class="poster"><canvas class="thumb" width="760" height="608" aria-hidden="true"></canvas><svg><use href="#expand"/></svg></span>
+        <strong>Switch</strong><span>Exploded product view</span>
+      </button>
+    </div>
+  </section>
+  <section id="about" class="wrap section split">
+    <h2>About me<span>.</span></h2>
+    <div class="bio">
+      <p>I’m Raymond Micheal. I build 3D websites that let people try a product, explore a space, or follow a story as they scroll.</p>
+      <p>I work with the details that matter to your customers. That might mean seeing how a sofa fits in a room, trying a different wheel finish, or looking inside a camera lens.</p>
+    </div>
+  </section>
+  <section id="contact" class="section">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h2>Let’s talk<span>.</span></h2>
+      <div class="email"><a href="mailto:michealraymond631@gmail.com">michealraymond631@gmail.com</a>
+        <button class="copy" aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg></button>
+      </div>
+      <p class="feedback" role="status"></p>
+      <div class="contact-links">
+        <a href="#quote" class="btn primary">Start a project</a>
+        <a class="btn channel" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=michealraymond631%40gmail.com" target="_blank" rel="noopener noreferrer" title="Compose an email in Gmail"><svg class="channel-logo" aria-hidden="true" viewBox="0 0 32 32"><path fill="#4285f4" d="M4 28a2 2 0 0 1-2-2V10l6 4.5V28z"/><path fill="#34a853" d="M24 28V14.5l6-4.5v16a2 2 0 0 1-2 2z"/><path fill="#fbbc04" d="M24 6.5 26 5a2.5 2.5 0 0 1 4 2v5l-6 4.5z"/><path fill="#ea4335" d="M8 6.5 16 12.5 24 6.5v10L16 22.5 8 16.5z"/><path fill="#c5221f" d="M2 12V7a2.5 2.5 0 0 1 4-2l2 1.5v10z"/></svg>Message on Gmail</a>
+        <a class="btn channel" href="https://www.fiverr.com/raymond6e/develop-high-performance-3d-website-with-threejs-r3f-and-webgl-animations" target="_blank" rel="noopener noreferrer" title="Open my Fiverr gig and select Contact me"><svg class="channel-logo" aria-hidden="true" viewBox="0 0 32 32"><circle fill="#1dbf73" cx="16" cy="16" r="16"/><path fill="#fff" d="M7 13h3v-1c0-4 2.6-6 6.4-6H19v4h-2.4C15 10 14.5 10.8 14.5 12v1H23v12h-4.5v-8h-4v8H10v-8H7Z"/><circle fill="#fff" cx="21.3" cy="8.2" r="2.35"/></svg>Message on Fiverr</a>
+        <a class="btn channel" href="https://wa.me/447449699334" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp at +44 7449 699334"><svg class="channel-logo" aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#25d366"/><path fill="#fff" fill-rule="evenodd" d="M5.2 27.1l1.55-5.65A10.76 10.76 0 1 1 11 25.4zM11.2 23.48l.33.2a8.93 8.93 0 1 0-3.02-3.01l.2.34-.91 3.47z"/><path fill="#fff" d="M12.6 10.65c-.23-.52-.52-.54-.85-.54h-.69c-.35 0-.73.15-1.03.5-.47.54-1.12 1.27-1.12 2.69s1.08 3.03 1.25 3.26c.17.23 2.15 3.45 5.35 4.7 2.64 1.04 3.51.71 4.2.44.76-.29 1.86-1.23 1.96-2.16.09-.72.09-.9-.19-1.05l-2.86-1.39c-.38-.17-.58-.15-.81.2l-1.13 1.36c-.2.23-.45.26-.82.09a9.22 9.22 0 0 1-3.84-3.36c-.19-.32-.01-.51.15-.69.37-.44 1.01-1.06.82-1.54z"/></svg>Message on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section" id="quote">
+    <p class="kicker">Project planner</p>
+    <h2>Plan your website<span>.</span></h2>
+    <div class="reference" hidden>
+      <div><span>Selected demo</span><strong></strong><p></p></div>
+      <button type="button" class="remove-demo">Remove</button>
+    </div>
+    <form class="inquiry">
+      <div class="estimate">
+        <h3>Cost estimator</h3>
+        <label>Type of website<select name="type"><option>3D landing page</option><option>Product configurator</option><option>Virtual walkthrough</option><option>Online store</option><option>Other website</option></select></label>
+        <label>Number of pages <output id="page-number">1</output><input type="range" aria-label="Number of pages" name="pages" min="1" max="12" value="1"></label>
+        <fieldset><legend>Extras</legend>
+          <label><input type="checkbox" name="model"> Custom 3D model</label>
+          <label><input type="checkbox" name="animation"> Scroll animation</label>
+          <label><input type="checkbox" name="shop"> Shopping cart integration</label>
+        </fieldset>
+        <div class="price"><span>Illustrative range in USD</span><output id="total" aria-live="polite"></output>
+        <small>Sample costs for planning only. I’ll confirm pricing after reviewing your brief.</small></div>
+      </div>
+      <div class="fields">
+        <h3>Project inquiry</h3>
+        <label>What would you like?<select name="intent"><option>I want a website like this</option><option>I’d like more details</option><option>I have a different idea</option></select></label>
+        <label>Your name<input name="client" autocomplete="name" required maxlength="90"></label>
+        <label>Email address<input type="email" name="email" autocomplete="email" required maxlength="150"></label>
+        <div class="two">
+          <label>Budget<select name="budget"><option>Flexible</option><option>Under $500</option><option>$500 to $1,500</option><option>$1,500 to $5,000</option><option>Over $5,000</option></select></label>
+          <label>Timeline<select name="timeline"><option>Flexible</option><option>Within 2 weeks</option><option>Within a month</option><option>1 to 3 months</option><option>3 months or more</option></select></label>
+        </div>
+        <label>Project brief<textarea name="brief" rows="4" required maxlength="850" placeholder="What should visitors be able to see or do?"></textarea></label>
+        <div id="design-attachment" hidden>
+          <div class="file-summary">
+            <button type="button" id="see-design" aria-label="View full product image"><img width="84" height="84" alt="Selected product"></button>
+            <div><strong id="file-title"></strong><span>PNG · 1440 × 1440</span>
+              <div class="file-actions">
+                <button type="button" id="copy-design">Copy image</button>
+                <button type="button" id="save-design">Save PNG</button>
+              </div>
+            </div>
+          </div>
+          <label id="include-row"><input id="include-design" type="checkbox">Include a design link</label>
+          <p id="share-help"></p>
+          <div id="share-contacts" hidden>
+            <button type="button" id="copy-number" title="Copy WhatsApp number">+44 7449 699334</button>
+            <button type="button" id="copy-recipient" title="Copy email address">michealraymond631@gmail.com</button>
+          </div>
+          <p id="file-status" role="status"></p>
+        </div>
+        <div class="form-buttons">
+          <button class="btn" type="submit" value="whatsapp"><svg class="channel-logo" aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#25d366"/><path fill="#fff" fill-rule="evenodd" d="M5.2 27.1l1.55-5.65A10.76 10.76 0 1 1 11 25.4zM11.2 23.48l.33.2a8.93 8.93 0 1 0-3.02-3.01l.2.34-.91 3.47z"/><path fill="#fff" d="M12.6 10.65c-.23-.52-.52-.54-.85-.54h-.69c-.35 0-.73.15-1.03.5-.47.54-1.12 1.27-1.12 2.69s1.08 3.03 1.25 3.26c.17.23 2.15 3.45 5.35 4.7 2.64 1.04 3.51.71 4.2.44.76-.29 1.86-1.23 1.96-2.16.09-.72.09-.9-.19-1.05l-2.86-1.39c-.38-.17-.58-.15-.81.2l-1.13 1.36c-.2.23-.45.26-.82.09a9.22 9.22 0 0 1-3.84-3.36c-.19-.32-.01-.51.15-.69.37-.44 1.01-1.06.82-1.54z"/></svg>WhatsApp</button>
+          <button class="btn" type="submit" value="gmail"><svg class="channel-logo" aria-hidden="true" viewBox="0 0 32 32"><path fill="#4285f4" d="M4 28a2 2 0 0 1-2-2V10l6 4.5V28z"/><path fill="#34a853" d="M24 28V14.5l6-4.5v16a2 2 0 0 1-2 2z"/><path fill="#fbbc04" d="M24 6.5 26 5a2.5 2.5 0 0 1 4 2v5l-6 4.5z"/><path fill="#ea4335" d="M8 6.5 16 12.5 24 6.5v10L16 22.5 8 16.5z"/><path fill="#c5221f" d="M2 12V7a2.5 2.5 0 0 1 4-2l2 1.5v10z"/></svg>Gmail</button>
+        </div>
+        <div class="fallbacks"><button type="submit" value="mail">Use email app</button><button type="button" class="copy-brief">Copy brief</button><button type="submit" id="native-image" value="file" hidden>Share PNG via device</button></div>
+      
+        <p role="status" id="form-status">Choose WhatsApp or Gmail to review your draft before sending.</p>
+        <a href="https://www.fiverr.com/raymond6e/develop-high-performance-3d-website-with-threejs-r3f-and-webgl-animations" class="gig" target="_blank" rel="noopener"><svg class="channel-logo" aria-hidden="true" viewBox="0 0 32 32"><circle fill="#1dbf73" cx="16" cy="16" r="16"/><path fill="#fff" d="M7 13h3v-1c0-4 2.6-6 6.4-6H19v4h-2.4C15 10 14.5 10.8 14.5 12v1H23v12h-4.5v-8h-4v8H10v-8H7Z"/><circle fill="#fff" cx="21.3" cy="8.2" r="2.35"/></svg>Prefer to order on Fiverr?</a>
+      </div>
+    </form>
+  </section>
+</main>
+<dialog id="png-preview" aria-labelledby="proof-title">
+  <div class="export-heading"><h3 id="proof-title">Your preview</h3><button aria-label="Close preview">×</button></div>
+  <img alt="Your customized product preview" width="1440" height="1440">
+  <a class="btn primary" download="preview.png">Download PNG</a>
+  <p class="studio-help">You can also right-click or press and hold the image to save it.</p>
+</dialog>
+<dialog id="showroom" aria-labelledby="floor-name">
+ <div class="floor-shell">
+  <div class="floor-bar"><button class="all-floors">All floors</button><span class="floor-index"></span><button class="floor-close" aria-label="Close showroom">×</button></div>
+  <div class="floor-content">
+   <div class="scene"><canvas id="exhibit" tabindex="0" aria-label="Drag to turn or use the arrow keys"></canvas>
+    <div class="scene-tools"><span class="instructions"></span><button class="floor-reset">Reset</button></div>
+    <div class="cabin" aria-hidden="true"><i></i><i></i></div>
+   </div>
+   <div class="floor-controls">
+    <p class="kicker" id="floor-type"></p><h3 id="floor-name"></h3><p class="floor-desc"></p>
+    <div class="choices"></div><p class="floor-note" aria-live="polite"></p>
+    <div class="plan-row"><button class="btn next-floor">Next floor</button><a class="btn plan-demo primary request-project" data-demo="" data-type="0" href="#quote">I want this</a></div>
+   </div>
+  </div>
+  <div class="floor-list" hidden><p class="kicker">3D elevator</p><h3>Choose your floor</h3><div></div></div>
+ </div>
+</dialog>
+<footer class="wrap"><span>© 2026 Raymond Micheal</span><a href="#home">Back to top</a></footer>
+<dialog class="original-dialog" aria-labelledby="project-name">
+  <div class="viewer">
+    <button class="close" aria-label="Close project"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    <div class="stage">
+      <canvas id="detail" tabindex="0" role="img" aria-label="Drag or use arrow keys to rotate the sculpture. Press Home to reset."></canvas>
+      <span class="hint"><svg><use href="#orbit"/></svg>Drag to rotate</span>
+    </div>
+    <div class="details">
+      <p class="kicker">Concept demo</p>
+      <h2 id="project-name"></h2>
+      <p id="description"></p>
+      <div class="demo-tools"></div>
+      <div class="plan-row"><button class="btn next">Next demo</button><a class="btn plan-demo primary" data-demo="" data-type="0" href="#quote">I want this</a></div>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>
